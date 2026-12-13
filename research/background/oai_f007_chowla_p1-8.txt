@@ -1,0 +1,671 @@
+Ordinary two-point correlations of multiplicative functions
+OpenAI
+September 24, 2026
+
+Abstract
+We prove the ordinary two-point Chowla conjecture. For every fixed pair of nonproportional
+affine forms, the Liouville correlation has a power-of-logarithm saving at every cutoff, with an
+absolute exponent. We also prove the binary corrected Elliott conjecture for ordinary averages
+of complex multiplicative functions of modulus at most one, under uniform nonpretentiousness
+of at least one original factor. This qualitative conclusion holds in fixed residue classes and
+for fixed nonproportional affine forms.
+
+Contents
+1 Introduction
+1.1 Historical context and prior work . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2 Main ideas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.3 Organization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3
+4
+5
+6
+
+I
+
+7
+
+A logarithmic saving for Liouville correlations
+
+2 Prime supplies and the quantitative target
+2.1 Centered primes and padding primes . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Short multiplicative intervals . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3 Centered divisor sums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.4 The independent residue space . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+7
+8
+9
+9
+
+3 Comparing finite integer averages with independent residues
+3.1 Low-degree residue states and truncated weights . . . . . . . . . . . . . . . . . .
+
+10
+12
+
+4 Centering and deleting a small edge mass
+4.1 Centering the prime divisibility conditions . . . . . . . . . . . . . . . . . . . . . .
+4.2 The distribution of padding divisors . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3 Deleting large degrees and prescribed rare sites . . . . . . . . . . . . . . . . . . .
+
+13
+13
+17
+18
+
+5 Prohibited paths and centered traces
+5.1 Positive paths and prohibited words . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2 The matrices and their closed words . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3 Integrating the centered prime coordinates . . . . . . . . . . . . . . . . . . . . . .
+
+21
+21
+23
+25
+
+1
+
+6 Arithmetic savings for exceptional words
+6.1 Saving from independent congruences . . . . . . . . . . . . . . . . . . . . . . . .
+6.2 Singleton primes and positive witnesses . . . . . . . . . . . . . . . . . . . . . . .
+
+27
+27
+30
+
+7 Counting the remaining words
+7.1 Positive blocks and their geometry . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 A forest code independent of the coefficients . . . . . . . . . . . . . . . . . . . . .
+7.3 Summing padding in a fixed residue environment . . . . . . . . . . . . . . . . . .
+7.4 Completion of the trace estimate . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+33
+33
+34
+37
+37
+
+8 Spectral transfer and the bound at every scale
+8.1 A transfer lemma for self-adjoint edge matrices . . . . . . . . . . . . . . . . . . .
+8.2 Weighted row bounds and the degree projection . . . . . . . . . . . . . . . . . . .
+8.3 Testing and averaging overlapping blocks . . . . . . . . . . . . . . . . . . . . . .
+8.4 Final choice of constants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+38
+39
+40
+41
+42
+
+9 The quantitative affine bound
+
+43
+
+II
+
+44
+
+Qualitative correlations of general multiplicative functions
+
+10 The weighted divisor graph
+
+44
+
+11 Reduction to the graph estimate
+11.1 Absolute-value defects and a biased sequence . . . . . . . . . . . . . . . . . . . .
+11.2 Capturing the bias in one divisor interval . . . . . . . . . . . . . . . . . . . . . .
+11.3 The centering estimate and the contradiction . . . . . . . . . . . . . . . . . . . .
+
+46
+46
+47
+49
+
+12 The analytic centering estimate
+12.1 Expansion and finite-prime twists . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.2 The short-interval input . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.3 A rough-number Fourier multiplier . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.4 Two overlapping intervals and the frequency split . . . . . . . . . . . . . . . . . .
+
+50
+50
+51
+52
+54
+
+13 Forbidden paths and arithmetic savings
+13.1 The deleted vertices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13.2 Absolute counts and triangular constraints . . . . . . . . . . . . . . . . . . . . . .
+
+55
+56
+58
+
+14 Connected activity on the first-visit tree
+14.1 The first-visit tree and active vertices . . . . . . . . . . . . . . . . . . . . . . . . .
+14.2 Short gaps and connected blocks . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.3 Comparing two blocks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.4 Accidental coincidences of singleton labels . . . . . . . . . . . . . . . . . . . . . .
+
+60
+60
+61
+63
+64
+
+15 A conditional cylinder sieve
+15.1 Truncating an intersection poset . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.2 Applying the truncation after conditioning . . . . . . . . . . . . . . . . . . . . . .
+
+65
+66
+67
+
+2
+
+16 Summing the trace
+16.1 Tree geometry and weighted subtrees . . . . . . . . . . . . . . . . . . . . . . . . .
+16.2 Recording prime labels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16.3 Primewise integration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16.4 Prime assignments, factorials and scale constraints . . . . . . . . . . . . . . . . .
+
+71
+71
+72
+74
+77
+
+17 From high traces to the graph estimate
+17.1 Averaging the singular-value moment . . . . . . . . . . . . . . . . . . . . . . . . .
+17.2 Discarded edges . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17.3 The bilinear estimate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+79
+79
+80
+81
+
+III
+
+81
+
+Progressions and affine forms
+
+18 Local factors and affine correlations
+18.1 Stability and finite local expansions . . . . . . . . . . . . . . . . . . . . . . . . . .
+18.2 Progressions and the affine deduction . . . . . . . . . . . . . . . . . . . . . . . . .
+18.3 Liouville and Möbius correlations . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+81
+81
+83
+85
+
+Introduction
+
+For n ≥ 1, let Ω(n) be the number of prime factors of n, counted with multiplicity, and let
+λ(n) = (−1)Ω(n) . We study ordinary two-point averages: each integer up to the given cutoff
+has weight one. Thus the correlation measures whether the two prime-factor counts have the
+same parity more often than different parities on the full initial interval. The distinction from a
+logarithmic average is the distinction between
+1 X
+a(n)
+X n≤X
+
+and
+
+1 X a(n)
+.
+log X n≤X n
+
+Logarithmic weighting combines information from many multiplicative scales; an ordinary estimate
+must control the terminal scale itself. Our quantitative conclusion concerns every fixed pair of
+nonproportional affine forms.
+Theorem 1.1 (A logarithmic saving for affine Liouville correlations). There is an absolute
+constant c > 0 such that, for every fixed choice of integers a1 , a2 ≥ 1 and b1 , b2 ≥ 0 with
+a1 b2 − a2 b1 ̸= 0, there is a constant Ca1 ,a2 ,b1 ,b2 for which
+X
+
+λ(a1 n + b1 )λ(a2 n + b2 ) ≤ Ca1 ,a2 ,b1 ,b2
+
+1≤n≤X
+
+X
+(log X)c
+
+(X ≥ 3).
+
+The cutoff X may be any real number. No coprimality condition is imposed on the coefficients.
+For a1 = a2 = 1 and b1 = 0, b2 = h > 0, this resolves the ordinary two-point Chowla
+conjecture, with a logarithmic saving. The exponent is independent of the forms. The implied
+constants need not be effective, and no uniformity for coefficients growing with X is asserted.
+The proof first obtains the same saving for λ(n)λ(n + h) in each fixed residue class modulo each
+fixed positive integer, including nonunit and zero classes. Complete multiplicativity then gives
+the affine conclusion.
+3
+
+We also prove a qualitative statement for general multiplicative functions. Let D = {z ∈ C :
+|z| ≤ 1}. A function f : N → D is multiplicative when f (mn) = f (m)f (n) for coprime positive
+integers m, n. For a Dirichlet character χ, a real number t, and X ≥ 2, define the nonnegative
+distance D by
+X 1 − Re(f (p)χ(p)pit )
+D(f, χnit ; X)2 =
+.
+(1.1)
+p
+p≤X
+All sums indexed by p are over primes. We call f uniformly nonpretentious if, for every fixed
+Dirichlet character,
+inf D(f, χnit ; N ) −→ ∞
+(N −→ ∞).
+(1.2)
+|t|≤N
+
+The prime cutoff and the height bound are the same N .
+Theorem 1.2 (Binary corrected Elliott). Let f1 , f2 : N → D be multiplicative, and suppose that
+at least one satisfies (1.2). For every fixed pair of distinct nonnegative integers h1 , h2 ,
+N
+1 X
+f1 (n + h1 )f2 (n + h2 ) −→ 0
+N n=1
+
+(N −→ ∞, N ∈ N).
+
+This proves the binary corrected Elliott conjecture for ordinary averages. The functions may
+be complex, need not have modulus one, and need not be completely multiplicative. There is no
+conjugation in the displayed product; the conjugated version follows because (1.2) is preserved by
+conjugation. We make no quantitative rate claim for this class of functions.
+Corollary 1.3 (Affine correlations). Let f1 , f2 : N → D be multiplicative, with at least one
+satisfying (1.2). For all fixed integers a1 , a2 ≥ 1 and b1 , b2 ≥ 0 with a1 b2 − a2 b1 ̸= 0,
+N
+1 X
+f1 (a1 n + b1 )f2 (a2 n + b2 ) −→ 0.
+N n=1
+
+Every fixed progression restriction is also permitted in Theorem 1.2; Proposition 18.4 gives
+the precise statement through all real cutoffs and for every residue class. These conclusions use
+the hypothesis on an original factor fj . The finite local changes needed for dilations and residue
+restrictions preserve that hypothesis. In particular, Liouville satisfies the exact condition (1.2); a
+quantitative distance bound is proved in Lemma 18.5.
+
+1.1
+
+Historical context and prior work
+
+Chowla’s conjecture predicts vanishing Liouville correlations at every fixed collection of distinct
+shifts [Cho65, MRT15]. Its binary case asks whether the parities of the numbers of prime factors
+of n and n + h become uncorrelated for each fixed h ≥ 1. Partial summation transfers ordinary
+cancellation to logarithmic cancellation. An ordinary estimate at every cutoff requires more than
+this implication.
+Elliott extended the correlation problem to bounded multiplicative functions [Ell92]. The
+obstruction presented by the twists nit is already central to Halász’s theory of one-point mean
+values [Hal71]; see also the treatment of Granville, Harper, and Soundararajan [GHS19]. The
+distance in (1.1) belongs to the pretentious approach developed by Granville and Soundararajan
+[GS07, Section 3]. Matomäki, Radziwiłł, and Tao showed why Elliott’s original condition needs
+correction for complex functions: a function can imitate different twists at successive scales
+4
+
+without imitating any one fixed twist globally. Their corrected condition is equivalent to (1.2);
+see [MRT15, Section 1.1 and Appendix B].
+Matomäki and Radziwiłł proved that most short means of a real bounded multiplicative
+function approximate its long mean [MR16, Theorem 1]. They also obtained a nontrivial bound
+for each fixed-shift Liouville correlation: the normalized absolute value is at most 1 − δ(h), for
+some δ(h) > 0, at all sufficiently large cutoffs [MR16, Corollary 2]. Matomäki, Radziwiłł, and
+Tao then established cancellation averaged over arbitrarily slowly growing windows of shifts.
+Their exponential-sum extension to complex multiplicative functions supplies the short-interval
+estimates used here [MRT15, Theorems 1.1, 1.3, and 1.7].
+Tao proved the logarithmically averaged binary corrected Elliott theorem for nonproportional
+affine forms [Tao16, Theorem 1.3 and Corollary 1.5]. For the logarithmically weighted Liouville
+sum, Helfgott and Radziwiłł obtained
+X λ(n)λ(n + 1)
+n≤x
+
+n
+
+≪√
+
+log x
+log log x
+
+by divisibility-graph expansion [HR21, Corollary 1.5]. Pilatte improved this bound to (log x)1−c0
+for an absolute c0 > 0 [Pil26, Theorem 1.1]. These estimates retain the logarithmic weight.
+The graph method of Helfgott and Radziwiłł uses high traces, recurrence constraints, and
+cancellation at primes occurring only once [HR21, Sections 2–7]. They also proposed composite
+steps and nonbacktracking operators [HR21, Sections 9.1–9.2]. Pilatte develops these directions
+through products of centered prime factors, prohibited sequences, triangular arithmetic constraints,
+and a rank-truncated intersection sieve [Pil26, Sections 2–13 and Appendix B]. Our two graph
+arguments adapt these constructions to different weights and orders of limits. Their trace
+estimates, local expansions, and transfers to ordinary averages are proved below.
+For ordinary averages, Tao and Teräväinen obtained binary cancellation outside a set of scales
+of logarithmic density zero, under the same condition (1.2) on one factor [TT19, Corollary 1.13].
+Klurman, Mangerel, and Teräväinen relaxed the hypothesis to nonpretentiousness against each
+fixed χ(n)nit , obtaining cancellation along a set of scales of full upper logarithmic density
+[KMT23, Theorem 1.2]. The later quantitative progression estimates of Tao and Teräväinen
+give logarithmic savings for affine Liouville correlations, with coefficients allowed to grow slowly,
+outside a quantitatively controlled exceptional set of scales [TT26, Theorem 3.1 and Remarks 3.2].
+The results here concern every cutoff, with the affine forms fixed.
+The quantitative route also uses bounded independence for Boolean circuits. This subject
+developed from the work of Linial and Nisan [LN90], through Bazzi’s depth-two theorem and
+Razborov’s simpler proof [Baz09, Raz08], to Braverman’s theorem for every fixed depth [Bra10].
+In applying that theorem, the encoded residue law is first corrected to exact bounded independence.
+The local Fourier calculation is a form of the almost-to-exact independence construction of Alon,
+Goldreich, and Mansour [AGM03, Theorem 2.1 and Section 3.1].
+
+1.2
+
+Main ideas
+
+Both arguments begin with multiplicative dilations. For a fixed shift h ≥ 1, comparison of the
+correlations at n, n + h and at dn, d(n + h) leads to a graph on the integers with edge displacement
+hd. Short-interval Fourier estimates control the change in the correlation when selected divisibility
+indicators are replaced by signed expressions. Estimates for closed walks then bound the resulting
+graph operator. The two proofs use different vertex weights, and their cancellation mechanisms
+must be matched to those weights.
+5
+
+In the quantitative argument, a step contains one prime from each of J disjoint supplies,
+each with reciprocal mass comparable to a large fixed constant W . These primes contribute
+the factors 1p|n − 1/p, which have mean zero under uniform residues. An additional squarefree
+padding divisor uses a disjoint set of primes. The centered supplies√provide reciprocal mass at
+least W J , while their contribution to the operator bound is only (C W )J , with an absolute C.
+Padding controls the concentration of divisor weight in short multiplicative intervals. Writing L
+for a small fixed power of log X, the edge normalization gives a factor 1/L in the estimate for
+each interval, compensating for the factor L in the number of intervals. The remaining losses
+are exponential in J with absolute bases. Choosing W large enough therefore gives exponential
+decay in J; since J grows proportionally to log log X, this is a power-of-logarithm saving.
+Two issues underlie this comparison. First, the prime supplies grow with X, so averaging
+over their full joint period would not give a useful finite-scale estimate. We instead compare the
+residue tests used in the proof with independent residues, correcting their encoded bit law to exact
+bounded independence before applying Braverman’s theorem [Bra10]. Second, repeated primes
+constrain the closed walks. Many independent arithmetic relations give a direct saving. When
+few remain, a forest encodes the possible patterns of repetition. Its pattern count is uniform over
+all padding values, allowing the padding weights to be summed afterward in one common residue
+environment. These steps preserve the absolute constants needed for the choice of W .
+For general multiplicative functions, the short-interval input contains the nonpretentiousness
+distance, whose divergence has no prescribed rate. We therefore fix the graph before taking the
+long average. At an auxiliary scale B, squarefree divisors are formed from two bands of primes at
+most eB . Primes in the higher band receive a fixed weight greater than one, and those in the
+lower band receive weight one; the weight of a divisor is the product of its prime weights. After
+dividing the ordinary divisor average by the total reciprocal weight of these divisors, a biased
+correlation subsequence produces a raw average of size at least a constant times B −1 in one short
+multiplicative interval. The analytic centering error is o(B −1 ), and the graph estimate gives
+O(B −1−c∗ /2 ) for a fixed absolute c∗ > 0. Taking the long limit with B fixed, and then increasing
+B, contradicts the bias.
+The higher prime band, called the core band, supplies decay through restrictions on divisor
+size and on the number of core primes at a vertex. The lower, center band provides the additional
+power saving needed to beat the B −1 scale. Its signed factor is 1p|n − θ/p, with θ chosen to match
+the vertex normalization; it is not itself mean zero under uniform residues. For suitable primes
+appearing on only one edge, the normalization factors at the two endpoints in the closed-walk
+product make the leading divisibility contribution match the subtracted constant term. To retain
+this cancellation, we organize a walk by the tree of its first visits and expand the vertex-deletion
+conditions while leaving these center-prime residues unconditioned. Their signed averages are
+taken before absolute values. This yields the qualitative theorem without a Liouville-specific rate.
+
+1.3
+
+Organization
+
+Part I proves the quantitative progression estimate and then Theorem 1.1. Sections 2 and 3
+construct its prime supplies and establish the finite residue comparison; Section 4 bounds centering
+and deletion errors. Section 5 introduces the graph moment, and Sections 6 and 7 prove it through
+arithmetic constraints and pattern counting. Section 8 returns to ordinary correlations, while
+Section 9 gives the affine deduction.
+Part II proves Theorem 1.2 with new parameters and prime sets. Sections 10 to 12 state
+the graph estimate and prove the analytic reduction to it. Sections 13 and 14 establish the
+6
+
+geometry of retained walks; Sections 15 and 16 control their conditional averages and sum the
+trace. Section 17 transfers that estimate to long integer intervals and completes the theorem.
+Part III uses finite local expansions to prove the progression and affine consequences for general
+functions, and verifies their Liouville and Möbius specializations.
+
+Part I
+
+A logarithmic saving for Liouville correlations
+2
+
+Prime supplies and the quantitative target
+
+Fix integers h, l ≥ 1 and b ∈ Z. Throughout Part I, constants in estimates may depend on these
+fixed data unless declared absolute. We will prove the following intermediate statement.
+Proposition 2.1 (Quantitative correlations in every progression). There is one absolute c > 0
+such that, for every fixed h, l ≥ 1 and b ∈ Z,
+F (X) :=
+
+1 X
+1
+X 1≤n≤X n≡b
+
+−c
+(mod l) λ(n)λ(n + h) ≪h,l (log X)
+
+(X ≥ 3).
+
+The estimate holds for every real X, with no condition on gcd(b, l).
+There are only l residue classes, so the implied constant can be chosen independently of the
+representative b. It suffices to work above a threshold depending on the fixed data: bounded X
+can be absorbed into that constant. Our first task is to find many divisors in short multiplicative
+intervals, retaining a fixed positive fraction of their total reciprocal weight. The construction
+separates primes used for centering from primes used to supply those divisors.
+The proof uses two absolute constants. First choose A ≥ 1000 large enough for the finite-law
+comparison in Lemma 3.1. Later choose W ≥ 10 after the absolute graph constants have been
+established. Set
+L = (log X)1/A ,
+1−δ 6W i
+
+Yi = L
+
+e
+
+δ=
+
+1
+,
+200
+
+
+
+J=
+
+L1−δ
+
+(0 ≤ i ≤ J),
+
+H0 = e
+
+,
+
+δ log L
+,
+6W
+
+
+η=e
+
+−J
+
+(2.1)
+4J
+
+,
+
+K=e .
+
+We may assume J ≥ 1. Since 6W J ≤ δ log L, one has YJ ≤ L.
+
+2.1
+
+Centered primes and padding primes
+
+For 1 ≤ i ≤ J, let
+Pi = {p : p ≡ 1
+Let P =
+
+S
+
+Yi−1 ≤ log p < Yi ,
+
+(mod 5),
+
+p ∤ lh}.
+
+i Pi , and let
+
+Q = {p : p ̸≡ 1
+
+(mod 5),
+
+p ≤ eL ,
+
+p ∤ lh}.
+
+These sets are disjoint, and every prime in P is at least H0 . Write
+Vi =
+
+X 1
+p∈Pi
+
+p
+
+,
+
+V∗ =
+
+J
+Y
+
+Vi ,
+
+i=1
+
+D=
+
+( J
+Y
+i=1
+
+7
+
+)
+
+pi : pi ∈ Pi .
+
+A label d ∈ D determines its ordered tuple of primes, because the supplies are disjoint.
+The prime number theorem for the fixed modulus 5 [Kou19, Theorem 12.1], followed by
+removal of the finitely many primes dividing lh, gives
+X
+
+
+
+√
+
+
+
+log p = αR x + Oh,l xe−c1 log x ,
+
+(2.2)
+
+p≤x
+p∈R
+
+where R is either the primes congruent to 1 (mod 5) or the primes not congruent to 1 (mod 5),
+in either case excluding prime divisors of lh, and αR = 1/4 or 3/4, respectively. Here c1 > 0 is
+absolute; the threshold and the implied constant may depend on h, l. In the second selection the
+possible prime 5 contributes only a bounded term.
+Partial summation on the logarithmic interval [Yi−1 , Yi ) gives
+Vi =
+
+3
+1
+Yi
++ o(1) = W + o(1),
+log
+4
+Yi−1
+2
+
+uniformly for 1 ≤ i ≤ J. Indeed all these intervals begin at least at L1−δ , so their accumulated
+endpoint and integrated error in (2.2) tends to zero uniformly. Consequently, for sufficiently large
+X,
+J
+X
+L
+< 2L (d ∈ D).
+(2.3)
+W ≤ Vi ≤ 2W,
+log d ≤
+Yi ≤
+1 − e−6W
+i=1
+Let Q be the squarefree products of primes in Q, including 1, and put
+u(q) = 4ω(q) ,
+
+S=
+
+X u(q)
+q∈Q
+
+q
+
+=
+
+Y
+
+(1 + 4/p),
+
+p∈Q
+
+w(n) =
+
+X
+
+u(q) = 5ωQ (n) .
+
+(2.4)
+
+q∈Q
+q|n
+
+Here ω counts distinct prime factors. For any finite prime set R, write ωR (n) = #{p ∈ R : p | n}.
+The factor q will be called the padding factor. All sums over these finite prime sets are finite,
+however large their cardinalities.
+
+2.2
+
+Short multiplicative intervals
+
+For every integer j ≥ 0 with jη ≤ 100L, define
+Sj = {(d, q) ∈ D × Q : ω(q) ≤ 100 log L,
+
+jη ≤ log(dq) < (j + 1)η},
+
+There are O(L/η) such intervals. Define their total harmonic mass by
+S0 =
+
+u(q)
+.
+dq
+j (d,q)∈S
+
+X
+
+X
+
+j
+
+Lemma 2.2 (Mass retained in the intervals). For sufficiently large X,
+1
+SV∗ ≤ S0 ≤ SV∗ .
+2
+
+8
+
+Tj = Xejη .
+
+(2.5)
+
+

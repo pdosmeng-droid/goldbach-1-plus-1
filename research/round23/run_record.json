@@ -1,0 +1,23 @@
+{
+  "round": 23,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 234.3,
+  "ttfb_sec": 13.22,
+  "attempts": 1,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 27671,
+    "completion_tokens": 6957,
+    "total_tokens": 34628,
+    "prompt_tokens_details": {
+      "cached_tokens": 6912
+    }
+  },
+  "chars": 11921,
+  "prompt_chars": 38168,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round23/gpt_raw_output.md",
+  "runner": "run_round_sched.py（外层调度版，注入 docs/ 持久化文件）",
+  "ts": "2026-12-14T00:24:23+0800"
+}

@@ -97,6 +97,8 @@ theorem Conjectures.Goldbach.LeastFactorFibreInj
   intro p hp q hq h
   have hp1 := hdiv p hp
   have hq1 := hdiv q hq
+  have hpl : p < N := hlt p hp
+  have hql : q < N := hlt q hq
   have hp_mul : s * ((N - p) / s) = N - p := Nat.mul_div_cancel' hp1
   have hq_mul : s * ((N - q) / s) = N - q := Nat.mul_div_cancel' hq1
   have : N - p = N - q := by
@@ -120,7 +122,10 @@ theorem Conjectures.Goldbach.LeastFactorFibreReindex
     have hqdiv : s ∣ N - q := by rw [← hmin q hq]; exact Nat.minFac_dvd (N - q)
     have hpm : s * ((N - p) / s) = N - p := Nat.mul_div_cancel' hpdiv
     have hqm : s * ((N - q) / s) = N - q := Nat.mul_div_cancel' hqdiv
-    have : N - p = N - q := by rw [← hpm, ← hqm, h]
+    have h' : (N - p) / s = (N - q) / s := h
+    have hpl : p < N := hlt p hp
+    have hql : q < N := hlt q hq
+    have : N - p = N - q := by rw [← hpm, ← hqm, h']
     omega
   rw [Finset.sum_image]
   · -- 逐项：μ(N−p) = −μ((N−p)/s)（内联互素乘性，不跨模块引用）
