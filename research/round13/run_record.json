@@ -1,0 +1,22 @@
+{
+  "round": 13,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 280.1,
+  "ttfb_sec": 2.93,
+  "attempts": 1,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 18388,
+    "completion_tokens": 13326,
+    "total_tokens": 31714,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10121
+    }
+  },
+  "chars": 5092,
+  "prompt_chars": 21853,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round13/gpt_raw_output.md",
+  "ts": "2026-12-13T22:10:38+0800"
+}
