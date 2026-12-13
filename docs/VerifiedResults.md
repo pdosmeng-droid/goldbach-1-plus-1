@@ -5,13 +5,35 @@
 
 ---
 
-## 一、Lean 验证环境
+## 一、Lean 验证环境（2026-12-14 已升级）
 
-- **Lean**：4.33.1（`/root/.elan/bin/lean`）
-- **Lake**：5.0.0-src+819816b
-- **Mathlib**：v4.33.1（项目 `/workspace/oma/.oma/formal-conjectures` 已构建）
-- **验证命令**：`cd /workspace/oma/.oma/formal-conjectures && lake env lean <文件>`
-- **验证日期**：2026-12-13
+- **Lean**：**4.36.0**（`/root/.elan/bin/lean`）
+- **Mathlib**：**v4.36.0**，rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
+- **项目**：`/workspace/lean436`
+- **验证命令**：`cd /workspace/lean436 && lake env lean <文件>`
+- **备份环境**：Lean 4.33.1 + Mathlib v4.33.1（`/workspace/oma/.oma/formal-conjectures`）保留
+
+### 升级记录
+
+| 项目 | 结果 |
+|---|---|
+| Lean 4.36.0 安装 | ✅ 成功 |
+| Mathlib v4.36.0 | ✅ **官方预编译缓存**（9117 文件），**无需重新编译** |
+| Mathlib rev 对齐 | ✅ 与外部仓库 `goldbach-grh-circle-toolkit` **完全一致** |
+| 我们原有 7 个文件 | ✅ **零修改全部 exit=0 / 0 error** |
+| `RamareParityIdentityKit` | ✅ exit=0，0 error，0 sorry，18 定理 |
+| 公理审计 | ✅ 仅 `[propext, Classical.choice, Quot.sound]` |
+| 是否依赖 GRH | ✅ **否**（已核验源码无 GRH 假设） |
+
+### 新增验证文件
+
+| 文件 | 内容 | 状态 |
+|---|---|---|
+| `lean/External_RamareParity.lean` | 外部引入的 18 条初等恒等式（含原仓库范围声明） | ✅ 0 error 0 sorry |
+| `lean/AxiomAudit436.lean` | 公理依赖审计（4 条定理） | ✅ 仅标准三公理 |
+
+**执行层修正记录**：初次审计时 `t_det_modEq` 的 `linear_combination` 符号写反，
+改为 `linear_combination a * h2 - b * h1` 后通过。**未通过弱化命题通过验证。**
 
 ---
 

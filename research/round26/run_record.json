@@ -1,0 +1,25 @@
+{
+  "round": 26,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 193.8,
+  "ttfb_sec": 15.37,
+  "attempts": 1,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 51756,
+    "completion_tokens": 8923,
+    "total_tokens": 60679,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4799
+    }
+  },
+  "chars": 6431,
+  "prompt_chars": 86837,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round26/gpt_raw_output.md",
+  "runner": "run_round26.py（跨盒求和 + 新引入的形式化恒等式）",
+  "special": "盒分解的精确构造与求和损失；四条已编译恒等式的可用性",
+  "lean_env": "4.36.0 + Mathlib v4.36.0 (fc4f59e)，与外部仓库 rev 一致",
+  "ts": "2026-12-14T01:57:22+0800"
+}

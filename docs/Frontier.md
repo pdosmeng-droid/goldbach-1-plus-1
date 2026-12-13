@@ -131,6 +131,46 @@ $$|S_B|\le\|K\|_{\infty,I}\cdot\#\{(p,q,t)\in B:pqt\equiv N\bmod a\}\ll\frac{P_+
 
 **不能采用**：353 个 Lean 模块（4.36.0 vs 4.33.1）、所有 GRH 分支（只标 CONDITIONAL；**即使 `#print axioms` 只有三项，定理类型仍可能是 `GRH → P`**）。
 
+### round26 的重大进展：跨盒绝对质量界 + 绝对质量极限
+
+**精确盒分解**（GPT 新构造）：令 $E=[\lfloor\beta\log_2X\rfloor,\lfloor\gamma\log_2X\rfloor]\cap\mathbb Z$，
+$$D_{ij}=\Big(J_i\times J_j\times[m_-2^{-i-j-2},\,m_+2^{-i-j}]\Big)\cap[X^\beta,X^\gamma]^3.$$
+**每个非空盒 $P_+Q_+T_+\le4m_+\le7X$，没有超尺度盒。**
+盒数 $M=|E|(|E|+1)/2=O((1+\varepsilon L)^2)$；**直接累加 round25 的 $H_a/L$ 只给 $O_\varepsilon(H_aL)$，失败**。
+
+**GPT 证明平方对数不是网格人为损失**：构造一片截面含 $\gg_\varepsilon X/(aL)$ 个三元组，
+而每个上端点乘积 $\le C_0X$ 的均衡矩形至多 $O_{C_0}(X/(aL^3))$ 个，
+**覆盖它至少需要 $\gg L^2$ 个矩形，即使允许重叠**。
+
+**PAPER_PROOF — 跨盒绝对质量界（本轮最实质进展）**：
+$$A_D\ll_\varepsilon\frac{\mathfrak S(N)P_+Q_+T_+}{aL^3}\ll_\varepsilon\frac{H_a}{L^2},\qquad
+\sum_{i,j}A_{D_{ij}}\ll_\varepsilon H_a.$$
+**比 round25 的单盒界 $H_a/L$ 多省一个对数**，来源是**真实的 $P^-(s)>U$**（二维上界筛），
+**不是 round25 结论的重复**。执行层核验：$A_D/H_aL^{-2}=1.0000$ ✅。
+
+**PAPER_PROOF — 绝对质量的极限（本轮最重要的负面结果）**：
+> $O_\varepsilon(H_a)$ **不能**对所有行改为 $o_\varepsilon(H_a)$。
+
+构造：$h$ 两质因子指数取 $[0.042,0.0421]$、$[0.0686,0.0687]$（和在 $J$ 内），
+$s$ 取素数 $\in[Y/h,2Y/h]$，则 $K(b)=+\log s$ 的绝对质量 $\gg Y$。
+独立选取 $n=pqt\in[X,5X/4]$，每对 $(b,n)$ 给允许偶数 $N=ab+n$。
+对允许行累加得绝对质量 $\gg_\varepsilon YX/L$；而 $\sum_NH_a\ll YX/L$，**故必有一行绝对质量 $\gg_\varepsilon H_a$**。
+
+> **GPT 的严格限定**：这**不是**有符号和的反例，也不证明 $\sum_D|S_D|$ 有同样下界，因为单盒内部已经可能相消。
+> **结论**：$O_\varepsilon(H_a)$ 在无符号意义下已是正确量级；**再改盒形或加强无符号上界都不能把 $O(H_a)$ 降成 $o(H_a)$**。
+
+**四条形式化恒等式的可用性**：
+| 恒等式 | 判定 |
+|---|---|
+| (a) 标记/未标记对消 | 可精确嵌入但**无估计收益**（两个混合卷积各等于目标和，合计 $2S_B$） |
+| (b) 潘承洞双 Möbius | **不给出所需截断余项界**（直接套用会消掉要保留的项） |
+| (c) Liouville 卷积=平方数 | **能处理相等质因子边界**：贡献 $O(LX^{(1+\gamma)/2})=o(H_a)$ |
+| (d) 行列式模 $N$ 同余 | 能描述共享 $s$ 对，但**不给二阶矩上界**；单用盒指标 Cauchy 仍只得 $O_\varepsilon(H_a^2)$ |
+
+**round10 的 $\eta$ 转移成本结清**：$g(t)=10^{-3}\sum_{j=0}^{499}\mathbf1_{\{500(1-3t)_+>j\}}$，
+故 $\eta=1-g(u)-g(v)$ 的**系数绝对值之和至多 2**（执行层核验 $1+0.5+0.5=2$ ✅）。
+一般充分条件：系数总变差 $V_X$ 满足 $V_X\delta_X=o(1)$；**仅有权的上确界有界不够**。
+
 ### 未取得
 
 **完整次弧逐点界**。round21 表明：**即使 (20.1) 从平方根延伸到 $X^{2/3-\varepsilon}$，仅凭这些估计仍可能漏掉 $Y/\log X$ 量级的三质因子贡献。**
