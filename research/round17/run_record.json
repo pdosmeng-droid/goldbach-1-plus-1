@@ -1,0 +1,23 @@
+{
+  "round": 17,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 181.2,
+  "ttfb_sec": 8.44,
+  "attempts": 1,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 25597,
+    "completion_tokens": 8337,
+    "total_tokens": 33934,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4330
+    }
+  },
+  "chars": 5803,
+  "prompt_chars": 32369,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round17/gpt_raw_output.md",
+  "special": "引入算术张量几何（Arithmetic Tensor Geometry）",
+  "ts": "2026-12-13T23:02:01+0800"
+}

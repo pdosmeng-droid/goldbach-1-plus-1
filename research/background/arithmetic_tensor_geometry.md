@@ -1,6 +1,11 @@
 # 算术张量几何（Arithmetic Tensor Geometry）概念材料
 
 > 本文件由执行层整理，来源为 OpenAI Math Release（github.com/openai/math）2026 年 11-12 月发布的三篇论文。
+>
+> **修订记录（2026-12-13）**：初版把高斯公式的前因子误写为 $2/\sqrt\pi$，正确应为 $\sqrt{2\pi}$。
+> 该错误由 round17 的 GPT 指出，执行层已核对原论文 PDF 确认并修正。
+> 数值验证：线段 $L=1$ 时 $\mathbb E\max(0,g)=1/\sqrt{2\pi}=0.398942$，
+> 乘 $\sqrt{2\pi}$ 得 $1.000000=L$ ✓，乘 $2/\sqrt\pi$ 得 $0.450158\ne L$ ✗。
 > 原始摘录见同目录 `oai_*.txt`。
 >
 > **重要声明**：这套理论由 OpenAI 内部模型构建，OpenAI 自己在仓库 README 中将其定性为
@@ -37,7 +42,7 @@ Strassen 的渐近谱给出代数规则：在固定有限点集（至少两点�
 对有限非空点集 $S$，记
 $$\Delta_S(q)=\bigotimes_{s\in S}e_j\qquad\text{（在 }S\text{ 上共享一个 }q\text{ 值标签的张量）}.$$
 记 $W(S)$ 为 $S$ 的凸包的**平均宽度**（mean width）：在仿射张成空间中均匀分布方向上一维投影长度的平均，乘以使线段得到其长度的常数。单点宽度为零。等价地，对 $S$ 的有限维张成中的标准高斯向量 $g$，
-$$W(S)=\frac{2}{\sqrt\pi}\,\mathbb E\max_{s\in S}\langle g,s\rangle.$$
+$$W(S)=\sqrt{2\pi}\,\mathbb E\max_{s\in S}\langle g,s\rangle.$$
 平移所有点只给最大值加一个中心高斯，故期望不变。
 
 ### 1.4 主定理（Euclidean prices）
