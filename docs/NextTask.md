@@ -89,6 +89,29 @@ D_3(t)=\frac12\int_{.01}^{.03}\int_{.01}^{.03}\frac{t\,du\,dv}{uv(t-u-v)}.$$
 > 先取盒内权为 $1$，使命题不依赖未给出的有序权系数；
 > **即使证成，向实际权转移也须另核其变差，不能宣称已得 G1。**
 
+### round23 已完成的部分（务必先读）
+
+**PAPER_PROOF — 有限粗糙因子分层（精确）**：$s$ 平方自由、$P^-(s)>U=X^{11/100}$、$s\le X^{0.8895}/(2a)$ $\Rightarrow$ **$\Omega(s)\le8$**（若 $\ge9$ 则 $s>U^9=X^{0.99}$ 矛盾）。故 $w(s)$ 精确拆成 8 层，**无需短除数近似**。
+
+**PAPER_PROOF — $K$-纤维化（关键，22 轮来首次满足 round22 判据）**：
+$$S_B=\sum_{\substack{h,s,(p,q,t)\in B\\ahs+pqt=N}}c(h)w(s),\qquad ah\,s+pq\,t=N,$$
+$$t\equiv N(pq)^{-1}\pmod{ah},\qquad r\mid s\iff t\equiv N(pq)^{-1}\pmod{ahr}.$$
+
+**PAPER_PROOF — 模 $a$ 预筛降到主尺度**：
+$b\in\mathbb Z$ 强迫 $pqt\equiv N\pmod a$，故 $\|G\|_2^2\ll X/(a\log^3X)$，$|S_B|\ll X/(a\log X)\asymp H_a$。
+> **联合条件没有造成幂次缺口；剩余缺口恰是把 $O(H_a)$ 降为 $o(H_a)$ 的真正相关性消除。**
+> Cauchy–Schwarz 抛弃 $c(h)$ 符号，**只能写 $O(H_a)$，绝不能写 $o(H_a)$**。
+
+**尺度定位**：直接筛 $r\asymp U$ 需模数 $ahr\asymp X^{0.2205}$，相对 $t\asymp X^{1/3}$ 是 **$0.6615$**；BV 的 $1/2$ 不够，Runbo Li 最新多线性最高 $5/8=0.625$ 也不够（缺口 $0.0365$）。
+
+### round24 已完成的部分（OpenAI Family 007 评估）
+
+**REFUTED**：Family 007 不能直接用于我们的目标，五重障碍（对象不匹配 / 图方法恒等式不保留 / 量词 / 斜率 / 精度）。
+
+**但两个实质收获**：
+1. $\sum\nu(b)\lambda(N-ab)=-6M\ne0$——**round21 反例对 Liouville 可见**（修正此前可能的误判）；
+2. 四次单位根正交表示：$\mathbf1_{\{m=pqt\}}=4^{-k}\sum_{\zeta\in\mathcal U_4^k}\overline{\prod\zeta_j^{e_j}}f_\zeta(m)$，至多 64 个有界乘法权**精确**保留三因子联合条件。
+
 ### 判断是否有进展的标准（round22 原文）
 
 > **证明中哪一步对实际 $K=c*w$ 成立、对 round21 的 $\nu$ 不成立。**
@@ -181,10 +204,11 @@ E_d(N,a)=\sup_{I'\subset[Y,2Y]}\left|\sum_{\substack{b\in I'\\d\mid N-ab}}K(b)\r
 
 ## 八、当前真实运行状态
 
-- **有效轮次**：22 轮（round1–22）
+- **有效轮次**：24 轮（round1–24）
 - **Lean 验证**：7 个文件 41 条定理，全部 0 error 0 sorry
 - **核心缺口**：G1 逐点版 + G2 + G3
-- **最近进展**：round22 借鉴包评估，**结论为应当转向**
-- **阻塞点**：三个素因子的联合条件（方程 $ahs+pqt=N$）
-- **REFUTED 累计**：14 条（round1–22）
+- **最近进展**：round23 **$K$-纤维化首次满足 round22 判据**；已把障碍精确到模数尺度 $0.6615$ vs 可达 $0.625$
+- **阻塞点**：在 $ahs+pqt=N$ 上利用 $c(h)$ 符号，把 $O(H_a)$ 降为 $o(H_a)$
+- **REFUTED 累计**：17 条（round1–24）
+- **文献纠错**：round23 GPT 引用的三线性/五线性指数不在 arXiv:2611.29075 中，且漏了最高极限 $5/8$
 - **原创性更正**：round17/18 的 P9/P10/R11 与外部材料重合，**不主张优先权**
