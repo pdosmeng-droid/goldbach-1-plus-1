@@ -43,6 +43,32 @@ $$C(N)=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)\prod_{\substack{p\mid N\\p>2}
 
 ---
 
+## 二（补）、OpenAI Family 007：Liouville 两点相关（2026-09-24）
+
+**来源**：https://github.com/openai/math （Family 007）
+**标题**：Ordinary two-point correlations of multiplicative functions
+
+**主定理 1.1**：存在绝对常数 $c>0$，使对每个固定 $a_1,a_2\ge1$、$b_1,b_2\ge0$（$a_1b_2-a_2b_1\ne0$），
+$$\sum_{1\le n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\le C\frac{X}{(\log X)^c}.$$
+
+**适用条件（关键）**：
+- 系数**固定**，不随 $X$ 增长
+- 隐含常数**不必有效**
+- 只给 $O(X/\log^cX)$，**仅知 $c>0$**
+- 论文 18.3 节标题为「Liouville and Möbius correlations」
+
+**本项目评估**（round24）：**不能直接用于我们的目标**，五重障碍：
+1. 对象不匹配：$\mathbf1_{\mathbb P}$ 不是 $1,\lambda,\mu$ 的线性组合（质数与三质数积同为 $(-1,-1)$）
+2. 图方法恒等式不保留：$\mathbf1_{\mathbb P}(dm)=0$，而 $\lambda(dn)\lambda(d(n+h))$ 保留
+3. 量词：固定系数 vs 我们的移动区间 $(\log X)^{2J}<a\le(\log X)^K$
+4. 斜率：$b$ 与 $N-sb$ 斜率异号，定理要求正斜率
+5. 精度：$O(X/\log^cX)$ 不蕴含 $o(X/\log^2X)$
+
+**但有间接价值**：round24 证明 round21 的测试序列对 Liouville **不是不可见**——
+$\sum\nu(b)\lambda(N-ab)=-6M\ne0$。这修正了此前「round21 反例对 Liouville 信息不可见」的可能误判。
+
+---
+
 ## 三、算术张量几何（OpenAI Math Release，2026-11/12）
 
 **来源**：https://github.com/openai/math
