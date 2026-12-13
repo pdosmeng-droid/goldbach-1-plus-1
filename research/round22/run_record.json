@@ -1,0 +1,24 @@
+{
+  "round": 22,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 196.0,
+  "ttfb_sec": 11.34,
+  "attempts": 1,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 34968,
+    "completion_tokens": 9046,
+    "total_tokens": 44014,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5363
+    }
+  },
+  "chars": 5464,
+  "prompt_chars": 56244,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round22/gpt_raw_output.md",
+  "runner": "run_round22.py（注入 Möbius 纤维归约借鉴包）",
+  "special": "评估外部借鉴包 + 原创性核对 + 判死结论适用性",
+  "ts": "2026-12-14T00:16:56+0800"
+}
