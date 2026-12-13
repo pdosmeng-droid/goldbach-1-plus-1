@@ -1,0 +1,25 @@
+{
+  "round": 25,
+  "channel": "gpt",
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "elapsed_sec": 282.7,
+  "ttfb_sec": 9.69,
+  "attempts": 2,
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 55262,
+    "completion_tokens": 10792,
+    "total_tokens": 66054,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4667
+    }
+  },
+  "chars": 9107,
+  "prompt_chars": 98397,
+  "output_path": "/workspace/goldbach-1-plus-1/research/round25/gpt_raw_output.md",
+  "runner": "run_round25.py（甄别外部仓库 goldbach-grh-circle-toolkit）",
+  "special": "逐项甄别外部材料；GRH 红线；B13 是否判死 round23",
+  "source": "https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit",
+  "ts": "2026-12-14T01:08:53+0800"
+}
