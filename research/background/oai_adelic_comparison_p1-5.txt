@@ -1,0 +1,381 @@
+Adelic comparison for tensors and Hodge filtrations
+OpenAI
+December 9, 2026
+Abstract. We extend the product formula to a comparison of tensor measurements that are
+additive under tensor product. We place the factors of a tensor over a totally imaginary number
+field at points of a plane. For a nonzero matrix placed at two points a unit distance apart, the
+global measurement is the logarithm of its rank.
+For each λ > 0 we construct a distribution of local measurements at each place. For a
+nonzero tensor the local value is at most the global value plus λ times the logarithm of the
+local coefficient norm. The weighted sum of the expected gaps in these bounds is at most λ
+times the logarithmic height of the tensor.
+We compare Hodge filtrations of polarized integral variations of weight zero on punctured
+lines. Fix two sets of embeddings and a bounded list of admissible tests. Under the hypotheses
+of Section H1, including a height bound, we choose one embedding from each set at each
+scale. The same pair works for every test in the list. For each test, the normalized squared
+displacements of the encoded filtration at the two embeddings have the same limit along a fixed
+nonprincipal ultrafilter.
+
+Introduction
+For a prime p, the matrix diag(1, p) has rank two over Q and rank one on reduction modulo
+p. The change of rank detects the prime but does not distinguish p from pm . In the product
+formula for det diag(1, pm ) the term −m log p at p is balanced by m log p at infinity. What can
+play the role of the determinant when there are more than two indices, or when the matrix is
+rectangular?
+Adelic comparison. Place the factors of a tensor at points of a plane. At each point we may
+apply a single linear map to all the factors there. For a matrix with its two factors a unit
+distance apart, the quantity we wish to measure is the logarithm of its rank. In particular
+it is additive under tensor product and cannot increase under the allowed maps. These two
+requirements still make sense for any number of factors. They are the starting point of the
+theory of arithmetic tensor geometry [34]. For a fixed set of at least two points, group the
+factors at each point. Taking logarithms of spectral points in the sense of Strassen [38] gives
+such additive measurements. For complex tensors of arbitrary order we can use, for instance,
+the logarithms of the singleton quantum functionals of Christandl, Vrana and Zuiddam [11].
+Over a number field, what can we say about the measurements at different places of the
+same tensor? For a vector, the product formula relates its local norms through its height [7,
+Chapter 1]. Gaudron and Rémond [18] bound the infimum of the heights of nonzero vectors in
+a tensor product of adelic Hermitian vector bundles. Here we fix the vector and ask how much
+of its height can be accounted for by a change in the tensor measurement at a single place.
+Fix a totally imaginary number field K. Give each place v weight nv equal to its local degree
+divided by [K : Q]. Theorem A.1 gives a single geometric functional H and, for each λ > 0, a
+translation-invariant distribution of local functionals Pv at each place. For a nonzero tensor T
+over K, let Fv (T ) be the Euclidean norm of its coefficients at infinity and their maximum norm
+at a finite place. Then
+Pv (T ) ≤ H(T ) + λ log Fv (T ),
+X
+v
+
+nv EPv (T ) − H(T ) ≥ 0.
+
+
+1
+
+2
+
+Adelic comparison for tensors and Hodge filtrations
+
+For a nonzero scalar c, we have H(c) = 0 and Pv (c) = λ log |c|v . For general T , the first
+inequality holds throughout the support of each
+distribution. By the second, the weighted sum
+P
+of the expected gaps in the first is at most λ v nv log Fv (T ), or λ times the logarithmic height
+of T .
+Measuring a filtration. Suppose that e and f belong to steps p and q of a basis adapted to
+a decreasing filtration, with e and f distinct. How far does the substitution e 7→ e + f move the
+filtration? If q ≥ p it preserves the filtration. If q < p we would like the measurement to record
+how many steps we have crossed. In the metric constructed below, the squared displacement
+for this single flag is 2(p − q) in the normalization of Section G10a.
+Griffiths and Schmid [20] bound the differential of a horizontal period map. Schmid [36] studies the behavior of the filtration near a puncture. The difficulty in comparing two embeddings is
+that the Hodge filtrations live on complex vector spaces, whereas the arithmetic identifications
+we have are between finite quotients of lattices. We encode the filtration on a finite interval
+of binary digits of the lattice coordinates. The interval must be long enough to distinguish
+the steps. We must also control how much the encoding changes as the Hodge filtration varies
+along a curve.
+Arithmetic transport. Consider the polarized integral variations of weight zero on punctured
+lines of Section H1a. A test measures how far a linear automorphism of the finite dyadic module
+moves the encoded filtration. The automorphism must commute with inertia and be transported
+with the data under embeddings. Fix a bounded list of such tests and two sets of embeddings
+of the common field of definition.
+Under the hypotheses of Sections H1a–H1c, including the height bound relative to the sizes of
+the two sets, Theorem H.1 lets us choose one embedding from each set at each scale. The same
+pair, with one choice of phase, thermal data and grid on each side, works for the whole list. For
+each test the squared displacements in the units of Section G10 have the same limit at the two
+embeddings. We take these limits along a fixed nonprincipal ultrafilter on the sequence of scales.
+Consequently a lower bound computed at the first embedding by counting the information in a
+set of digits holds also at the second. For the application to orders of vanishing and polynomial
+relations among periods, see [35, Sections 5–7].
+How the two comparisons are related. Section B uses the local functionals to measure the
+distance between two presentations of a vector space by tensors. On a fixed finite cover of a curve
+we extend a principal part in one disk to a meromorphic section and read its Taylor coefficients
+in another. Under the bounds of Theorem C.29, the transport energy per sheet bounds the
+scaled increase in total log volume at the receiving disk. We therefore need a presentation of
+the Hodge filtration with small transport energy. Sections D and E let us change basis over
+the reals and return to finite lattice quotients. Sections F and G construct the low-energy field,
+starting with the two Hodge lines of an elliptic curve.
+In Section H we recover displacements from comparisons of log volumes. After retaining a
+fixed positive fraction of each set of embeddings (Section H6a), we sample an embedding, a
+local functional and a phase on each side. For each measurement the height bound makes large
+deviations from a common value rare on both sides. For any fixed finite list, the proportion of
+choices failing at least one comparison is at most the sum of the individual proportions. This
+lets us impose more and more comparisons at once as the scale grows (Sections H9 and H10).
+The development of arithmetic tensor geometry illustrates how AI can build a mathematical
+theory. The link here is the metric of Section B. It lets us use an inequality for the coefficients
+of a tensor to compare the motion of two flags.
+
+Adelic comparison for tensors and Hodge filtrations
+
+3
+
+Contents
+Introduction
+
+1
+
+Part I. Adelic comparison and transport energy
+A. Arithmetic tensor geometry and the adelic comparison theorem
+A1. A product inequality for tensors
+A2. Spectral comparison with bounded blocks
+A3. The height estimate
+A4. Amplification on a square
+A5. Tensor comparison on the retained points
+A6. Lifting the maps and taking a trace
+A7. An envelope of local functionals
+A8. The product inequality and shared labels
+A9. Continuity, stationarity and plurisubharmonicity
+A10. The Frobenius norm and the bridge inequality
+B. A metric on tensor presentations
+B1. Normalized log volume from a functional at an archimedean place
+B2. Linear presentations and log volume as a valuation
+B3. Distance between presented lattices and nonpositive curvature
+B4. Small lattices and duality
+B5. Tensor products of small presentations
+B6. Representing two filtrations on one register
+B7. The Gaussian law for a wire in the cold limit
+B8. A mask representation for the cold apartments
+B9. Comparison with local functionals
+B10. Equality of the thermal and cold distances
+C. Complex interpolation and transport energy
+C1. From meromorphic sections to transport energy
+C2. Arrays and holomorphic families of presentations
+C3. Boundary conditions on a surface with holes
+C4. Comparison and disk interpolation
+C5. First variation at a boundary circle
+C6. Intrinsic energy on surfaces with holes
+C7. From holes to closed surfaces
+C8. Gluing and the reflection formula
+C9. Stability and inequalities on surfaces
+C10. Heat flow and interpolation on small disks
+C11. The transport energy density of an orbit
+C12. A bound for meromorphic transport
+
+5
+5
+5
+7
+12
+13
+16
+18
+20
+22
+25
+26
+27
+27
+29
+31
+35
+37
+40
+42
+45
+48
+50
+54
+54
+55
+56
+60
+63
+69
+72
+77
+82
+87
+93
+94
+
+Part II. Finite measurements of Hodge filtrations
+D. Measurements on finite groups and their quotients
+D1. Stabilization and the test for a product
+D2. Anchor lines and readings
+D3. Entropy and arrows
+D4. Temperature bounds and shear displacement
+D5. Projection onto products
+D6. Passing to a subgroup and a quotient
+D7. The macroscopic order and its lattice
+D8. The metric and preservation of intervals
+D9. Clipping and purity
+
+98
+99
+99
+101
+103
+104
+106
+107
+109
+110
+112
+
+4
+
+E.
+
+Adelic comparison for tensors and Hodge filtrations
+
+Real changes of basis on binary registers
+E1. Digits and localization
+E2. Localized states from readings
+E3. Linear action by limits of permutations
+E4. Grading and slicing on the pad
+E5. One-sided estimates for the comparator
+E6. Defects and rotational symmetry
+E7. Construction of Maxwell states
+E8. Macroscopic order and finite restrictions
+E9. Transport energy and integral monodromy
+F. The two Hodge lines of an elliptic curve
+F1. Holomorphic gates and their displacement
+F2. Transmitting a small matrix entry between temperatures
+F3. Bounding the displacement of a diagonal phase
+F4. Crossing two cyclic registers
+F5. The lower bound for the phase test
+F6. Attaining the bound by holomorphic disks
+F7. Passing the test after averaging over rotations
+F8. The meet and join of conjugate activations
+F9. The elliptic field and its theta functions
+F10. An energy estimate at the cusps
+F11. Theta functions and the knot readings
+F12. Descent to classical registers
+F13. Identification of the classical readings
+F14. Heat comparison on the fixed modular curve
+G. From the elliptic pair to a Hodge filtration
+G1. Adjacent Hodge summands and elliptic energy
+G2. Energy of two nodes
+G3. The first variation at a diagonal pair
+G4. Conservation of length by sweeping
+G5. Clamping and hyperbolic heat
+G6. Extending a path in both directions
+G7. Transversality of opposite complex orientations
+G8. The grid and its resolution on finite bands
+G9. The field of a variation of Hodge structure
+G10. Reading the two flags separately
+Comparison across embeddings
+H. Arithmetic transport
+H1. Comparison on two sets of embeddings
+H2. Recentering at a finite bottom temperature
+H3. The geometry of the swap experiment
+H4. Calibrating Cauchy transport
+H5. Rank-two transport and the size of a block
+H6. Choosing the same loop at both sets of embeddings
+H7. Heights of the matrix series
+H8. Propagation of a lower bound across the annulus
+H9. Arithmetic comparison of normalized log volumes
+H10. Simultaneous choice of embeddings and phases
+Notation and normalizations
+References
+
+114
+114
+116
+117
+122
+123
+124
+126
+128
+130
+132
+133
+134
+137
+139
+140
+142
+144
+146
+148
+152
+153
+155
+157
+159
+160
+160
+161
+162
+164
+167
+169
+171
+172
+175
+177
+180
+180
+180
+183
+186
+192
+196
+199
+201
+204
+207
+212
+216
+217
+
+Adelic comparison for tensors and Hodge filtrations
+
+5
+
+Part I. Adelic comparison and transport energy
+A. Arithmetic tensor geometry and the adelic comparison theorem
+To compare Hodge filtrations at two embeddings, we shall represent them by tensors on
+spaces of increasing dimension. We first need estimates for changes of basis in these spaces.
+We begin with an arithmetic inequality for one tensor evaluated at all places of a number
+field. We apply it to matrices with algebraic entries. The local bound at an archimedean place
+also allows changes of basis with transcendental entries. In Section B we construct a metric in
+which a family of differences of normalized log volumes determines a displacement. Section C
+controls the scaled increase in total log volume for one particular matrix. Given the principal
+part of a meromorphic section in one disk, this matrix returns its Taylor coefficients in a second
+disk. The bound depends on the transport energy, which we shall define by the loss of log
+volume under the boundary conditions on that surface.
+A1. A product inequality for tensors. For a nonzero element c of a number field, the local
+logarithms log |c|v have weighted sum zero. For a nonzero vector, taking a maximum over
+the coordinates at each place gives a nonnegative sum, by comparison with any one nonzero
+coordinate. We need a version of this inequality for arrays of coefficients that takes account of
+which indices can be manipulated together. We place the indices at points of a Euclidean plane.
+A linear map at one point can change the coefficients, while moving an index changes which
+maps we can apply. To measure the effect of separation alone we require that a linear map at
+one point cannot increase the value. When we also take the coefficients into account at a place,
+we allow an increase of at most the logarithm of the operator norm in suitable units. In both
+cases the increase on moving an index must be at most the distance moved times the logarithm
+of the number of values the index takes. Both measurements must add exactly under tensor
+product, even when several indices occupy the same point. In Section A10 the comparison
+between them will allow us to divide a Frobenius norm by the square root of a dimension.
+Fix a totally imaginary number field K (we can always adjoin i). Give each completion Kv
+the absolute value extending the usual one on Qv0 , where v0 lies below v, and set
+nv =
+
+[Kv : Qv0 ]
+.
+[K : Q]
+
+Choose one embedding per archimedean place. For an array T of coefficients, let Fv (T ) be the
+Euclidean norm of those coefficients at an archimedean place and their maximum norm at a
+finite place. Use the corresponding operator norms. All logarithms and entropies use base e
+unless indicated otherwise.
+A placed tensor has finitely many factors, called legs, each a based finite-dimensional vector
+space assigned to a point x of an auxiliary plane R2 . At a point one can group legs together
+and insert or remove trivial one-dimensional factors. Products and powers are tensor products
+grouped at each point. In a direct sum on a specified finite nonempty set S containing all
+nontrivial points of the summands, the summands have separate coordinate blocks at every
+point of S. In particular, a direct sum of q units gives the shared label
+DS (q) =
+
+q O
+X
+
+ej .
+
+j=1 x∈S
+
+We also call this a Greenberger–Horne–Zeilinger (GHZ) tensor, and a wire when |S| = 2. A
+tensor restriction applies one linear map to each group of legs. A map at one point acts as the
+identity at all other points. In particular a change of basis on several legs of one point need not
+split into changes of basis on the individual legs.
+
+
