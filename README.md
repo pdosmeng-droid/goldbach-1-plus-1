@@ -17,17 +17,42 @@
 
 ```
 .
+├── docs/                持久化研究状态（外层调度指令要求）
+│   ├── ProofGraph.md      证明依赖图与状态标签
+│   ├── Frontier.md        当前核心数学瓶颈
+│   ├── VerifiedResults.md 严格验证成果索引（仅 Lean 实际通过）
+│   ├── Conjectures.md     待证明猜想
+│   ├── Counterexamples.md 反例与失败路线
+│   ├── Literature.md      文献来源与原创性对比
+│   ├── ResearchLog.md     逐轮研究记录
+│   └── NextTask.md        下一轮可直接恢复的研究任务
 ├── research/            逐轮研究
-│   ├── loop_state.md    循环状态：累积结论、失败定位、下一轮目标
-│   ├── run_round.py     通用轮次运行器
-│   ├── round1/ ... roundN/
-│   │   ├── task_prompt.md      任务书（round1）
-│   │   ├── gpt_raw_output.md   GPT 原始产出
-│   │   ├── run_record.json     运行记录
-│   │   └── README.md           本轮纪要（结论 + 验证状态）
+│   ├── loop_state.md      循环状态：累积结论、失败定位总表
+│   ├── run_round.py       通用轮次运行器
+│   ├── run_round_sched.py 外层调度版运行器（注入 docs/）
+│   ├── background/        外部理论材料（算术张量几何）
+│   └── round1/ ... roundN/
+│       ├── gpt_raw_output.md   GPT 原始产出
+│       ├── run_record.json     运行记录
+│       └── README.md           本轮纪要（结论 + 验证状态）
 ├── experiments/         执行层验证脚本与实验数据
 └── lean/                Lean 4 + Mathlib 机器验证
 ```
+
+## 证明状态标签
+
+| 标签 | 含义 |
+|---|---|
+| `LEAN_VERIFIED` | 经实际 Lean 编译验证且公理依赖合规 |
+| `PAPER_PROOF` | 存在完整数学证明，尚未形式化 |
+| `EXTERNAL_THEOREM` | 依赖已知外部文献定理 |
+| `CONDITIONAL` | 依赖尚未证明的条件 |
+| `CONJECTURE` | 尚未证明的猜想 |
+| `NUMERIC_ONLY` | 仅存在数值实验支持 |
+| `REFUTED` | 已被反例否定 |
+
+> **进度判据**：核心证明缺口是否缩小、最终目标的必要依赖是否被严格消除，
+> 不是文件数量、代码行数或新增引理数量。
 
 ## 研究轨迹
 

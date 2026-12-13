@@ -36,13 +36,31 @@ $$\sum_m\left|\sum_{hs\in I}c(h)w(s)F_X(r+a(m-hs))\right|^2\ll_A Y^3\log^{-2A}X.
 
 **结论**：除 $O_{A,B}(X/\log^AX)$ 个 $N$ 外，带符号卷积的绝对值至多 $Y/\log^BX$。且三因子子族恰有三个 $(V,U]$ 中的质因子，**不属于旧的一、二小因子组，也没有重用 $\mathcal B_-$**。三因子族还剩 $\ge1/4$ 未用于匹配（式 (4) 的 $\mathcal R(N,a)\ge0$）。
 
+### round20 的新进展
+
+**PAPER_PROOF — 乘法大筛估计 (20.1)**：定义
+$$E_d(N,a)=\sup_{I'\subset[Y,2Y]}\left|\sum_{\substack{b\in I'\\d\mid N-ab}}K(b)\right|,$$
+则对任意固定 $A,C>0$、$0<\delta<1/2$，
+$$\sum_{d\le X^{1/2-\delta}}\tau(d)^CE_d(N,a)\ll_{A,C,\delta,K}YL^{-A}.$$
+**对每个 $N$ 成立，不平均 $N$。** 证明用乘法特征正交 + round19 式 (1) 的小导子抵消 + 大导子乘法大筛。
+
+**PAPER_PROOF — 截断除数权下的次弧逐点界**：若 $F_X(n)=\sum_{d\mid n,d\le D}\lambda_d$，则次弧积分本身 $o(H_a)$。
+
+**CONDITIONAL — 实际末质因子权的一部分**：前缀乘除数 $u\ell\le D$ 的部分在次弧上逐点 $o(H_a)$，可把 $\mathcal R(N,a)$ 完整保留一次。**未估计 $u\ell>D$ 的贡献。**
+
+### REFUTED（round20 主动发现）
+
+**两种 $F_X$ 定义不能等同**：取 $D=X^{0.221}$，大小约 $X$ 的质数与三个约 $X^{1/3}$ 质数之积，**二者的 $\le D$ 除数都只有 1**。故截断除数权无法区分 $\Omega=1$ 与 $\Omega=3$。
+
+**执行层核验**：$X=10^6$ 时 $p=999983$ 的 $\le D$ 除数 $=\{1\}$；$n=97\cdot101\cdot103$ 的 $\le D$ 除数 $=\{1\}$。✅
+
 ### 未取得
 
-**逐点界**。(3) 不能从均方升级为逐点。
+**完整次弧逐点界**。$u\ell>D$ 的贡献未估计；均衡三因子情形 $u\asymp X^{2/3}$ 连 $\ell=1$ 都不属于已估部分。
 
 ---
 
-## 三、精确失败定位（round19）
+## 三、精确失败定位（round19/20）
 
 **均方界不能升级为逐点界**。具体反例：
 
@@ -67,6 +85,11 @@ $$\sum_m\left|\sum_{hs\in I}c(h)w(s)F_X(r+a(m-hs))\right|^2\ll_A Y^3\log^{-2A}X.
 | 次弧积分 | $\operatorname{Re}\int_{\mathfrak m}T_I(\theta)\widehat f_r(\theta)e(-m\theta)d\theta\le\mathcal R(N,a)+o(H_a)$ |
 
 **round19 的关键观察**：主弧已可**逐点**删去（测度 $O(Q^2/Y)$，且 $\|\widehat f_r\|_\infty\ll Y$）。所以问题完全在**次弧积分**。
+
+**round20 的推进**：在**合并模数低于平方根一个固定幂**（$d\le X^{1/2-\delta}$）的末因子展开中，**不需要对 $N$ 取平均**（命题 20.1）。但 $u\ell>D$ 的贡献仍未估计。
+
+**round20 的诚实限制**（GPT 自评）：
+> 新增信息只是两个乘子族与这部分权的逐点相关估计；它**不能区分末变量为质数还是具有相同小除数数据的合数**。经典奇偶性反例仍适用。
 
 ---
 
